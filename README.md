@@ -2,7 +2,9 @@
 
 **AI answers with a real, electrically simulated, JLCPCB-manufacturable Printed Circuit Board.**
 
-Built for the OpenUI **Burn The Chat** Buildathon (Wildcard Track). Instead of rendering chat bubbles or web cards, TraceBurn streams real **OpenUI Lang 1.0** via `@openuidev/lang-core`, evaluates reactive `$state` and `@Set`/`@Reset` actions live, auto-places non-overlapping SMD/THT footprints around an **RP2040 QFN-56** microcontroller, auto-routes 2-layer copper traces (`F.Cu` / `B.Cu`) with plated through-hole vias, simulates clickable hardware with glowing trace pulses & Web Audio switch clicks, and exports a genuine **KiCad 8 `.kicad_pcb` + RS-274X Gerber + Excellon Drill + JLCPCB BOM/CPL `.zip`** manufacturing bundle.
+Built for the OpenUI **Burn The Chat** Buildathon (Wildcard Track).
+
+**Live demo:** https://traceburn-openui.vercel.app Instead of rendering chat bubbles or web cards, TraceBurn streams real **OpenUI Lang 1.0** via `@openuidev/lang-core`, evaluates reactive `$state` and `@Set`/`@Reset` actions live, auto-places non-overlapping SMD/THT footprints around an **RP2040 QFN-56** microcontroller, auto-routes 2-layer copper traces (`F.Cu` / `B.Cu`) with plated through-hole vias, simulates clickable hardware with glowing trace pulses & Web Audio switch clicks, and exports a genuine **KiCad 8 `.kicad_pcb` + RS-274X Gerber + Excellon Drill + JLCPCB BOM/CPL `.zip`** manufacturing bundle.
 
 ---
 
