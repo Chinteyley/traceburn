@@ -780,14 +780,14 @@ export const PcbCanvas: React.FC<PcbCanvasProps> = ({
       {/* Hardware Probe Tooltip HUD */}
       {probe && (probe.component || probe.trace) && (
         <div
-          className="pointer-events-none absolute z-20 max-w-[320px] rounded-lg border border-[#E5B95C]/40 bg-[#0D1016]/95 px-3 py-2 text-[11px] shadow-2xl backdrop-blur-md"
+          className="pointer-events-none absolute z-20 max-w-[420px] rounded-lg border border-[#E5B95C]/40 bg-[#0D1016]/95 px-3 py-2 text-[14px] shadow-2xl backdrop-blur-md"
           style={{
             left: Math.min(
-              (containerRef.current?.clientWidth ?? 800) - 335,
+              (containerRef.current?.clientWidth ?? 800) - 435,
               Math.max(12, probe.screenX + 16)
             ),
             top: Math.min(
-              (containerRef.current?.clientHeight ?? 600) - 135,
+              (containerRef.current?.clientHeight ?? 600) - 175,
               Math.max(12, probe.screenY + 16)
             ),
           }}
@@ -798,14 +798,14 @@ export const PcbCanvas: React.FC<PcbCanvasProps> = ({
                 <span className="font-mono font-bold text-[#E5B95C]">
                   {probe.component.refDes}
                 </span>
-                <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                <span className="font-mono text-[13px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
                   {probe.component.voltage.toFixed(2)}V
                 </span>
               </div>
               <div className="text-zinc-200 font-medium leading-tight">
                 {probe.component.description}
               </div>
-              <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 font-mono text-[10px] text-zinc-400 pt-0.5">
+              <div className="grid grid-cols-2 gap-x-2 gap-y-0.5 font-mono text-[13px] text-zinc-400 pt-0.5">
                 <span>FP: {probe.component.footprintName.slice(0, 20)}</span>
                 <span>LCSC: {probe.component.lcscPart}</span>
                 <span className="col-span-2 text-cyan-300">
@@ -813,7 +813,7 @@ export const PcbCanvas: React.FC<PcbCanvasProps> = ({
                 </span>
               </div>
               {probe.component.sourceLine && (
-                <div className="mt-1 rounded bg-black/60 border border-white/10 px-2 py-1 font-mono text-[10px] text-amber-200 truncate">
+                <div className="mt-1 rounded bg-black/60 border border-white/10 px-2 py-1 font-mono text-[13px] text-amber-200 truncate">
                   L{probe.component.sourceLineNumber}: {probe.component.sourceLine}
                 </div>
               )}
@@ -824,7 +824,7 @@ export const PcbCanvas: React.FC<PcbCanvasProps> = ({
                 <span className="font-bold text-cyan-300">{probe.trace.netName}</span>
                 <span className="text-emerald-300">{probe.trace.voltage.toFixed(2)}V</span>
               </div>
-              <div className="text-[10px] text-zinc-400">
+              <div className="text-[13px] text-zinc-400">
                 Layer: {probe.trace.layer} · Width: {probe.trace.widthMm.toFixed(2)}mm · Net #{probe.trace.netCode}
               </div>
             </div>
