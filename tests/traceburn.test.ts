@@ -9,7 +9,7 @@ import { generateJlcpcbBomCsv, generateJlcpcbCplCsv } from "../src/pcb/exporters
 import { generateExcellonDrill, generateGerberSet } from "../src/pcb/exporters/gerber";
 import { generateKiCadPcb } from "../src/pcb/exporters/kicad";
 import { generateManufacturingZip } from "../src/pcb/exporters/zipBundle";
-import { compileBoardLayout } from "../src/pcb/layout";
+import { compileBoardLayout, formatLcdRows } from "../src/pcb/layout";
 
 function checkBalancedParens(src: string): boolean {
   let depth = 0;
@@ -129,6 +129,18 @@ describe("TraceBurn OpenUI Lang 1.0 Parsing & Reactive Runtime", () => {
 });
 
 describe("TraceBurn PCB Layout, Copper Router & DRC", () => {
+  test("LCD rows size columns to their cells so short values stay whole within 20 columns", () => {
+    const lines = formatLcdRows([
+      ["CH", "VAL", "LIM"],
+      ["STAGE", "STAGE-1", "NOM"],
+      ["THRUST", "78%", "100%"],
+    ]);
+    expect(lines[1]).toContain("STAGE-1");
+    expect(lines.every((l) => l.length <= 20)).toBe(true);
+    const crowded = formatLcdRows([["ABCDEFGHIJ", "KLMNOPQRST", "UVWXYZ"]]);
+    expect(crowded[0].length).toBeLessThanOrEqual(20);
+  });
+
   test("all 4 presets compile into non-overlapping layouts within board bounds with valid traces & vias", () => {
     for (const preset of BOARD_PRESETS) {
       const rt = new TraceBurnRuntime();

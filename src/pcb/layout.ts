@@ -81,6 +81,31 @@ function collectHardwareItems(root: ElementNode | null): {
   return { title, revision, items };
 }
 
+const LCD_COLS = 20;
+
+/**
+ * Lays table rows onto a 20-column HD44780: each column is as wide as its longest cell, and
+ * only when the row would overflow is the widest column trimmed, so "STAGE-1" stays whole.
+ */
+export function formatLcdRows(grid: unknown[][]): string[] {
+  const cells = grid.map((row) => row.map((c) => String(c)));
+  const colCount = Math.max(0, ...cells.map((row) => row.length));
+  const widths = Array.from({ length: colCount }, (_, i) =>
+    Math.max(0, ...cells.map((row) => (row[i] ?? "").length))
+  );
+  const gaps = Math.max(0, colCount - 1);
+  while (widths.reduce((a, b) => a + b, 0) + gaps > LCD_COLS) {
+    const widest = widths.indexOf(Math.max(...widths));
+    widths[widest] -= 1;
+  }
+  return cells.map((row) =>
+    widths
+      .map((w, i) => (row[i] ?? "").slice(0, w).padEnd(w))
+      .join(" ")
+      .trimEnd()
+  );
+}
+
 function isDisplayKind(typeName: string): boolean {
   return (
     typeName === "TextContent" ||
@@ -506,14 +531,11 @@ export function compileBoardLayout(params: {
       if (node.typeName === "Table") {
         const headers = Array.isArray(node.props.headers) ? node.props.headers : [];
         const rows = Array.isArray(node.props.rows) ? node.props.rows : [];
-        if (headers.length > 0) {
-          lines.push(headers.map((h) => String(h).slice(0, 6).padEnd(6)).join(" ").slice(0, 20));
-        }
-        for (const row of rows.slice(0, 3)) {
-          if (Array.isArray(row)) {
-            lines.push(row.map((c) => String(c).slice(0, 6).padEnd(6)).join(" ").slice(0, 20));
-          }
-        }
+        const grid: unknown[][] = [
+          ...(headers.length > 0 ? [headers] : []),
+          ...rows.slice(0, 3).filter((row): row is unknown[] => Array.isArray(row)),
+        ];
+        lines.push(...formatLcdRows(grid));
       } else {
         const listItems = Array.isArray(node.props.items) ? node.props.items : [];
         for (const line of listItems.slice(0, 4)) {
